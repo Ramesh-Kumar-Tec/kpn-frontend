@@ -221,13 +221,11 @@ export default function CareersPage() {
 
       {/* Hero Section */}
       <InnerPageHero
+        bannerMode={true}
         breadcrumbAtTop={true}
-        tagline="BUILD YOUR CAREER WITH US"
         title="Careers at KPN Promoters"
-        subtitle="Work With Passion, Grow With Chennai's Leading Real Estate Brand"
         breadcrumb="Home / About KPN / Careers"
-        description="Join a dynamic, forward-thinking team dedicated to transforming Chennai's real estate landscape. Explore our open positions and discover your potential."
-        image="/images/core-bc.jpg"
+        image="/banner_images/Modern Office Careers Banner.png"
       />
 
       {/* Main Careers Section */}

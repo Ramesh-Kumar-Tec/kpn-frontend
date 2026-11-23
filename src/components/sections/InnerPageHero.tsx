@@ -15,6 +15,7 @@ interface InnerPageHeroProps {
   tagline?: string;
   subtitle?: string;
   breadcrumbAtTop?: boolean;
+  bannerMode?: boolean;
   actions?: React.ReactNode;
 }
 
@@ -25,7 +26,8 @@ export default function InnerPageHero({
   image,
   tagline,
   subtitle,
-  breadcrumbAtTop = false,
+  breadcrumbAtTop = true,
+  bannerMode = false,
   actions,
 }: InnerPageHeroProps) {
   const renderBreadcrumb = (isTop = false) => {
@@ -75,8 +77,13 @@ export default function InnerPageHero({
   };
 
   return (
-    <section className="relative min-h-[580px] overflow-hidden bg-slate-900">
-
+    <section
+      className={`relative overflow-hidden bg-slate-900 ${
+        bannerMode
+          ? 'min-h-[340px] sm:min-h-[420px] lg:min-h-[480px] xl:min-h-[520px] max-h-[620px] flex flex-col justify-between'
+          : 'min-h-[580px]'
+      }`}
+    >
       {/* Serve the static hero directly from the CDN. */}
       {image && (
         <div className="absolute inset-0">
@@ -93,89 +100,100 @@ export default function InnerPageHero({
         </div>
       )}
 
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-slate-950/50 backdrop-brightness-95" />
+      {/* Overlay: subtle gradient in bannerMode to let artwork shine, dark tint in standard mode */}
+      {bannerMode ? (
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/25 pointer-events-none" />
+      ) : (
+        <div className="absolute inset-0 bg-slate-950/50 backdrop-brightness-95" />
+      )}
 
       {/* Content */}
-      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 pb-24 pt-32">
+      {bannerMode ? (
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-28 sm:pt-32 pb-14 flex-1 flex flex-col justify-between">
+          {/* Top Breadcrumb */}
+          <div>
+            {renderBreadcrumb(true)}
+          </div>
 
-        <div className="grid min-h-[430px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          {/* Accessible title for SEO & Screen Readers */}
+          <h1 className="sr-only">{title}</h1>
+        </div>
+      ) : (
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-12 pb-24 pt-32">
+          <div className="grid min-h-[430px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            {/* LEFT */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {/* Breadcrumb at Top if specified */}
+              {breadcrumbAtTop && renderBreadcrumb(true)}
 
-          {/* LEFT */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {/* Breadcrumb at Top if specified */}
-            {breadcrumbAtTop && renderBreadcrumb(true)}
+              {/* Tagline / Badge */}
+              {tagline && (
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-widest text-[#f12131] uppercase mb-3">
+                  <span className="inline-block w-5 h-0.5 bg-[#f12131]" />
+                  <span>{tagline}</span>
+                </div>
+              )}
 
-            {/* Tagline / Badge */}
-            {tagline && (
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-widest text-[#f12131] uppercase mb-3">
-                <span className="inline-block w-5 h-0.5 bg-[#f12131]" />
-                <span>{tagline}</span>
-              </div>
-            )}
-
-            {/* Title */}
-            <h1 className={`font-bold text-white tracking-tight ${
-              title.length > 25
-                ? 'text-4xl sm:text-5xl lg:text-[54px] leading-[1.15]'
-                : 'text-5xl leading-none sm:text-6xl lg:text-[76px]'
-            }`}>
-              {title}
-            </h1>
-
-            {/* Subtitle / Details (Location • Type • Status) */}
-            {subtitle && (
-              <p className="mt-3 text-sm sm:text-base font-semibold text-white/85">
-                {subtitle}
-              </p>
-            )}
-
-            {/* Action buttons (e.g. Book Site Visit, WhatsApp Brochure) */}
-            {actions && (
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {actions}
-              </div>
-            )}
-
-            {/* Breadcrumb at Bottom (original default) */}
-            {!breadcrumbAtTop && (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              {/* Title */}
+              <h1
+                className={`font-bold text-white tracking-tight ${
+                  title.length > 25
+                    ? 'text-4xl sm:text-5xl lg:text-[54px] leading-[1.15]'
+                    : 'text-5xl leading-none sm:text-6xl lg:text-[76px]'
+                }`}
               >
-                {renderBreadcrumb(false)}
+                {title}
+              </h1>
+
+              {/* Subtitle / Details (Location • Type • Status) */}
+              {subtitle && (
+                <p className="mt-3 text-sm sm:text-base font-semibold text-white/85">
+                  {subtitle}
+                </p>
+              )}
+
+              {/* Action buttons (e.g. Book Site Visit, WhatsApp Brochure) */}
+              {actions && (
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {actions}
+                </div>
+              )}
+
+              {/* Breadcrumb at Bottom (original default) */}
+              {!breadcrumbAtTop && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {renderBreadcrumb(false)}
+                </motion.div>
+              )}
+            </motion.div>
+
+            {/* RIGHT */}
+            {description && (
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="flex justify-end"
+              >
+                <p className="max-w-[380px] border-l-2 border-red-500 pl-5 text-lg font-semibold leading-relaxed text-white">
+                  {description}
+                </p>
               </motion.div>
             )}
-
-          </motion.div>
-
-
-          {/* RIGHT */}
-          {description && (
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="flex justify-end"
-            >
-              <p className="max-w-[380px] border-l-2 border-red-500 pl-5 text-lg font-semibold leading-relaxed text-white">
-                {description}
-              </p>
-            </motion.div>
-          )}
-
+          </div>
         </div>
-
-      </div>
+      )}
 
       {/* Rounded bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-8 rounded-t-[40px] bg-white" />
-
+      <div className="absolute bottom-0 left-0 right-0 h-6 sm:h-8 rounded-t-[32px] sm:rounded-t-[40px] bg-white z-10" />
     </section>
   );
 }

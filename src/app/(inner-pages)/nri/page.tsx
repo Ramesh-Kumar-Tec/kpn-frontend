@@ -12,8 +12,11 @@ export default function NRIPage() {
         <Navbar variant="hero" />
       </div>
       <InnerPageHero
+        breadcrumbAtTop={true}
+        tagline="GLOBAL REACH"
         title="NRI Services"
-        breadcrumb="NRI Services"
+        subtitle="Seamless End-to-End Real Estate Solutions Tailored for Global Indians"
+        breadcrumb="Home / Partners / NRI Services"
         description="Seamless end-to-end real estate solutions, hassle-free property management, and premium investments tailored for global Indians."
         image="/images/banners/nri_services_banner.jpg"
       />

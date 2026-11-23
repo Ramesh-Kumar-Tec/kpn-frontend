@@ -9,8 +9,11 @@ export default function InvestorsPage() {
         <Navbar variant="hero" />
       </div>
       <InnerPageHero
+        breadcrumbAtTop={true}
+        tagline="STRATEGIC GROWTH"
         title="Investors"
-        breadcrumb="Investors"
+        subtitle="High-Yield Real Estate Investments & Strategic Wealth Creation Across Chennai"
+        breadcrumb="Home / Partners / Investors"
         description="Partner with KPN Promoters for high-yield real estate investments and strategic wealth creation across Chennai's prime growth corridors."
         image="/images/banners/investors_banner.jpg"
       />

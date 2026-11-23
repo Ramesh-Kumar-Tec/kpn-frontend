@@ -9,8 +9,11 @@ export default function JointDevelopmentPage() {
         <Navbar variant="hero" />
       </div>
       <InnerPageHero
+        breadcrumbAtTop={true}
+        tagline="VALUE MAXIMIZATION"
         title="Joint Development"
-        breadcrumb="Joint Development"
+        subtitle="Unlock Prime Land Potential with Transparent Joint Ventures & Assured Returns"
+        breadcrumb="Home / Partners / Joint Development"
         description="Unlock the maximum potential of your land with transparent joint ventures, superior construction quality, and maximized returns."
         image="/images/banners/joint_dev_banner.jpg"
       />

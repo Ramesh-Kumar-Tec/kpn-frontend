@@ -12,13 +12,11 @@ export default function AboutUsPage() {
       <Navbar variant="hero" />
 
       <InnerPageHero
+        bannerMode={true}
         breadcrumbAtTop={true}
-        tagline="BUILDING TRUST & FUTURES"
         title="About KPN Promoters"
-        subtitle="25+ Years of Real Estate Excellence in Chennai"
         breadcrumb="Home / About KPN / About Us"
-        description="Whether you're building, buying, or investing, we bring seamless project execution, transparent legal clarity, and 100% approved communities under one roof."
-        image="/images/about/about-bc.jpg"
+        image="/banner_images/Modern About Us Architectural Banner.png"
       />
 
       <AboutIntroSection />

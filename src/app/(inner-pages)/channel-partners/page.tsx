@@ -13,8 +13,11 @@ export default function ChannelPartnersPage() {
         <Navbar variant="hero" />
       </div>
       <InnerPageHero
+        breadcrumbAtTop={true}
+        tagline="PARTNER NETWORK"
         title="Channel Partners"
-        breadcrumb="Channel Partners"
+        subtitle="Collaborate with Chennai's Most Trusted Real Estate Developer"
+        breadcrumb="Home / Partners / Channel Partners"
         description="Join a network of trusted partners bringing innovative solutions to more markets. Let's achieve success together."
         image="/images/banners/channel_partners_banner.jpg"
       />

@@ -9,8 +9,11 @@ export default function IndustrialPage() {
         <Navbar variant="hero" />
       </div>
       <InnerPageHero
+        breadcrumbAtTop={true}
+        tagline="INDUSTRIAL CORRIDORS"
         title="Industrial"
-        breadcrumb="Industrial"
+        subtitle="Warehousing & Manufacturing Spaces Engineered for Operational Excellence"
+        breadcrumb="Home / Partners / Industrial"
         description="State-of-the-art industrial layouts, warehousing infrastructure, and manufacturing spaces designed for operational excellence."
         image="/images/banners/industrial_banner.jpg"
       />

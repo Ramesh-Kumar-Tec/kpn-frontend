@@ -54,13 +54,11 @@ export default function WhyChooseUs() {
       <Navbar variant="hero" />
 
       <InnerPageHero
+        bannerMode={true}
         breadcrumbAtTop={true}
-        tagline="THE KPN ADVANTAGE"
         title="Why Choose KPN Promoters"
-        subtitle="Unmatched Reliability, Verified Legal Titles & Direct Customer Support"
         breadcrumb="Home / About KPN / Why Choose Us"
-        description="From 100% CMDA/DTCP approvals to clear parent documents and fast bank loan approvals, discover what makes KPN the trusted choice for thousands of families."
-        image="/images/core-bc.jpg"
+        image="/banner_images/Why Choose Us_ Building Trust, Finding Home.png"
       />
 
       {/* Core Values */}
