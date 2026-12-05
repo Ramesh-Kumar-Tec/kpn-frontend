@@ -83,25 +83,11 @@ export default function AboutIntroSection() {
 
           {/* Left */}
           <StaggerItem>
-            <RunningPillBadge text="ABOUT US" />
-            <h2
-              className="
-                mt-7
-                max-w-[600px]
-                text-5xl
-                font-black
-                leading-[0.95]
-                tracking-[-0.04em]
-                text-[#342987]
-                sm:text-6xl
-                lg:text-[68px]
-              "
-            >
-              Shaping the
-              <br />
-              world of things
-              <br />
-              to come
+            <div className="flex justify-center lg:justify-start">
+              <RunningPillBadge text="ABOUT US" />
+            </div>
+            <h2 className="mt-6 max-w-[650px] text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl">
+              Shaping the world of things to come
             </h2>
           </StaggerItem>
 
@@ -392,10 +378,12 @@ export default function AboutIntroSection() {
 
             {/* Left Column: Word Content with KPN Brand UI */}
             <div className="lg:col-span-7 xl:col-span-7">
-              <RunningPillBadge text="OUR STORY" />
+              <div className="flex justify-center lg:justify-start">
+                <RunningPillBadge text="OUR STORY" />
+              </div>
 
-              <h2 className="mt-6 text-4xl font-black leading-[1.05] tracking-[-0.03em] text-[#342987] sm:text-5xl lg:text-[54px]">
-                Mission: Affordable Home <br className="hidden sm:inline" />
+              <h2 className="mt-6 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl">
+                Mission: Affordable Home{' '}
                 <span className="text-[#f12131]">for Everyone!</span>
               </h2>
 

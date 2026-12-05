@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { teamData } from '@/data/siteData';
@@ -28,12 +29,12 @@ export default function TeamSection() {
         <FadeIn direction="up">
           <div className="max-w-3xl mb-10 sm:mb-12">
             {/* Running Pill Badge */}
-            <div className="mb-2">
+            <div className="mb-2 flex justify-center sm:justify-start">
               <RunningPillBadge text="OUR LEADERSHIP" />
             </div>
 
             {/* Main Heading */}
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[42px] leading-[1.1]">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl leading-[1.12]">
               Meet the people behind KPN.
             </h2>
 
@@ -64,12 +65,12 @@ export default function TeamSection() {
             >
               {/* Top Photo Container - Controlled compact height */}
               <div className="relative h-[250px] sm:h-[270px] lg:h-[280px] w-full overflow-hidden bg-slate-100">
-                <img
+                <Image
                   src={member.image}
                   alt={member.name}
-                  loading="lazy"
-                  decoding="async"
-                  className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
                     memberImagePositions[member.name] || 'object-center'
                   }`}
                 />

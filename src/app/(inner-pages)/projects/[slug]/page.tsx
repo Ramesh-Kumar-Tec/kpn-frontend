@@ -2,11 +2,13 @@
 
 import { use, useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { projectsData } from '@/data/siteData';
 import { getProjectBySlug, getProjects, getProjectUnits, submitEnquiry } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
 import UnitBookingModal from '@/components/project/UnitBookingModal';
@@ -796,10 +798,13 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                   href={`/projects/${item.slug}`}
                   className="group relative flex min-h-[380px] flex-col overflow-hidden rounded-[32px] border border-slate-100 shadow-md transition-all duration-500 hover:shadow-2xl"
                 >
-                  <img
-                    src={item.image}
+                  <Image
+                    src={item.image || '/images/projects/project_1.jpg'}
                     alt={item.name}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized={isUnoptimizedSrc(item.image)}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="relative z-10 flex h-full flex-col justify-between bg-gradient-to-t from-black/80 via-black/30 to-transparent p-8 transition-colors duration-500 group-hover:bg-[#f12131]/90">
                     <span className="w-fit rounded-full bg-[#f12131] px-4 py-1.5 text-xs font-extrabold uppercase text-white shadow-xs group-hover:bg-white group-hover:text-slate-900">
@@ -947,11 +952,15 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
             </div>
 
             {/* Featured Image Banner */}
-            <div className="overflow-hidden rounded-[32px] border border-slate-100 shadow-xl my-10">
-              <img
-                src={project.image}
+            <div className="relative h-[450px] sm:h-[550px] w-full overflow-hidden rounded-[32px] border border-slate-100 shadow-xl my-10">
+              <Image
+                src={project.image || '/images/projects/project_1.jpg'}
                 alt={project.name}
-                className="h-[450px] w-full object-cover sm:h-[550px]"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                priority
+                unoptimized={isUnoptimizedSrc(project.image)}
+                className="object-cover"
               />
             </div>
 
@@ -1305,10 +1314,13 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                     onClick={() => openLightbox(0, 'photos')}
                     className="group relative h-[380px] sm:h-[480px] lg:h-[520px] w-full cursor-pointer overflow-hidden"
                   >
-                    <img
+                    <Image
                       src={projectPhotos[0]?.src || project?.image || '/images/projects/apt_lenid.jpg'}
                       alt={projectPhotos[0]?.title || project?.name}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 896px"
+                      unoptimized={isUnoptimizedSrc(projectPhotos[0]?.src || project?.image)}
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-lg backdrop-blur-xs transition-transform group-hover:scale-110">
@@ -1394,10 +1406,13 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                               }
                             `}
                           >
-                            <img
+                            <Image
                               src={photo.src}
                               alt={photo.title}
-                              className="h-full w-full object-cover pointer-events-none transition-transform duration-700 hover:scale-105"
+                              fill
+                              sizes="(max-width: 768px) 90vw, 800px"
+                              unoptimized={isUnoptimizedSrc(photo.src)}
+                              className="object-cover pointer-events-none transition-transform duration-700 hover:scale-105"
                             />
 
                             {!isActive && (
@@ -1466,10 +1481,13 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                     onClick={() => openLightbox(0, 'plans')}
                     className="group relative h-[380px] sm:h-[480px] lg:h-[520px] w-full cursor-pointer overflow-hidden bg-slate-50"
                   >
-                    <img
+                    <Image
                       src={projectPlans[0].src}
                       alt={projectPlans[0].title}
-                      className="h-full w-full object-contain p-4 transition-transform duration-700 group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 896px"
+                      unoptimized={isUnoptimizedSrc(projectPlans[0].src)}
+                      className="object-contain p-4 transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-lg backdrop-blur-xs transition-transform group-hover:scale-110">
@@ -1555,10 +1573,13 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                               }
                             `}
                           >
-                            <img
+                            <Image
                               src={plan.src}
                               alt={plan.title}
-                              className="h-full w-full object-cover pointer-events-none transition-transform duration-700 hover:scale-105"
+                              fill
+                              sizes="(max-width: 768px) 90vw, 800px"
+                              unoptimized={isUnoptimizedSrc(plan.src)}
+                              className="object-cover pointer-events-none transition-transform duration-700 hover:scale-105"
                             />
 
                             {!isActive && (
@@ -1585,10 +1606,13 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                 <div className="relative overflow-hidden rounded-[32px] border border-slate-100 shadow-xl my-4">
                   {!isVideoPlaying ? (
                     <div className="group relative h-[450px] sm:h-[550px] w-full">
-                      <img
-                        src={project.image}
+                      <Image
+                        src={project.image || '/images/projects/project_1.jpg'}
                         alt="Video cover"
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="(max-width: 1280px) 100vw, 1280px"
+                        unoptimized={isUnoptimizedSrc(project.image)}
+                        className="object-cover"
                       />
                       <div className="absolute inset-0 bg-black/30" />
                       
@@ -2074,13 +2098,11 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
             ========================================================= */}
             <div className="mt-24 pt-12">
               {/* Header: Centered Label Badge & Large Heading */}
-              <div className="mx-auto max-w-4xl text-center">
+              <div className="mx-auto max-w-5xl text-center">
                 <FadeIn direction="up" distance={30}>
                 <RunningPillBadge text="FIND YOUR ANSWERS" />
-                  <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-[#382b88] sm:text-5xl lg:text-[64px] lg:leading-[1.05]">
-                    Read most frequent
-                    <br />
-                    questions
+                  <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl leading-[1.12]">
+                    Read most frequent questions
                   </h2>
                 </FadeIn>
               </div>
@@ -2228,10 +2250,13 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
               }}
               className="relative will-change-transform"
             >
-              <img
+              <Image
                 src={activeLightboxItems[lightboxIndex].src}
                 alt={activeLightboxItems[lightboxIndex].title}
-                className="max-h-[75vh] sm:max-h-[82vh] max-w-[90vw] object-contain rounded-2xl shadow-2xl pointer-events-none"
+                width={1200}
+                height={800}
+                unoptimized={isUnoptimizedSrc(activeLightboxItems[lightboxIndex].src)}
+                className="max-h-[75vh] sm:max-h-[82vh] max-w-[90vw] w-auto h-auto object-contain rounded-2xl shadow-2xl pointer-events-none"
               />
             </div>
 

@@ -24,17 +24,15 @@ export default function AboutSection() {
           <StaggerContainer staggerDelay={0.12} className="space-y-7 lg:col-span-7 xl:col-span-7">
             
             <StaggerItem>
-              <div className="inline-flex items-center gap-2">
+              <div className="flex justify-center lg:inline-flex items-center gap-2">
                 <RunningPillBadge text="ABOUT KPN PROMOTERS" />
               </div>
             </StaggerItem>
 
             {/* Main Title */}
             <StaggerItem>
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#221e68] sm:text-4xl lg:text-[42px] lg:leading-[1.2]">
-                KPN PROMOTERS: TRUSTED
-                <br className="hidden sm:inline" />
-                {' '}HOME BUILDERS IN CHENNAI
+              <h2 className="text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl leading-[1.12]">
+                KPN PROMOTERS: TRUSTED HOME BUILDERS IN CHENNAI
               </h2>
             </StaggerItem>
 

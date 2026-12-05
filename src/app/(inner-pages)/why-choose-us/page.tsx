@@ -1,6 +1,7 @@
 "use client";
 
 import Navbar from "@/components/layout/Navbar";
+import Image from "next/image";
 import InnerPageHero from "@/components/sections/InnerPageHero";
 import FadeIn from "@/components/animation/FadeIn";
 import RunningPillBadge from "@/components/ui/RunningPillBadge";
@@ -69,29 +70,27 @@ export default function WhyChooseUs() {
           <div className="mb-12 grid items-start md:mb-16 lg:grid-cols-[32%_68%]">
             
             {/* Label */}
-            <FadeIn direction="right" distance={30} delay={0.1} className="mb-8 lg:mb-0">
+            <FadeIn direction="right" distance={30} delay={0.1} className="mb-8 lg:mb-0 flex justify-center lg:justify-start">
               <RunningPillBadge text="WHAT MAKES US DIFFERENT" />
             </FadeIn>
 
             {/* Heading */}
             <FadeIn direction="up" distance={30} delay={0.2}>
-              <h2 className="m-0 text-[43px] font-semibold leading-[1] tracking-[-2px] text-[#382b88] sm:text-[48px] md:text-[58px] lg:text-[clamp(52px,5vw,78px)] lg:leading-[0.98] lg:tracking-[-3.5px]">
-                An exceptional quality
-                <br />
-                that can’t be beaten
+              <h2 className="m-0 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl">
+                An exceptional quality that can’t be beaten
               </h2>
             </FadeIn>
           </div>
 
           {/* Main Image */}
           <FadeIn direction="up" distance={40} delay={0.15}>
-            <div className="mb-20 h-[300px] w-full overflow-hidden rounded-[0_22px_22px_22px] sm:h-[380px] md:mb-28 md:h-[520px] md:rounded-[28px_28px_28px_28px] lg:mb-[165px] lg:h-[640px]">
-              <img
+            <div className="relative mb-20 h-[300px] w-full overflow-hidden rounded-[0_22px_22px_22px] sm:h-[380px] md:mb-28 md:h-[520px] md:rounded-[28px_28px_28px_28px] lg:mb-[165px] lg:h-[640px]">
+              <Image
                 src="/images/core-img.jpg"
                 alt="Core Values"
-                loading="lazy"
-                decoding="async"
-                className="block h-full w-full object-cover object-center"
+                fill
+                sizes="(max-width: 768px) 100vw, 1400px"
+                className="object-cover object-center"
               />
             </div>
           </FadeIn>

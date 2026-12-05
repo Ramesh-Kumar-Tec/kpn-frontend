@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import FadeIn from '@/components/animation/FadeIn';
-import RunningPillBadge from '@/components/ui/RunningPillBadge';
+import TypingPillBadge from '@/components/ui/TypingPillBadge';
 import {
   Mail,
   MapPin,
@@ -232,12 +232,13 @@ export default function CareersPage() {
       <section className="bg-white px-4 py-20 sm:px-6 lg:px-12 lg:py-28">
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
           {/* Section Header */}
-          <div className="mb-14 lg:mb-20">
-            <FadeIn direction="up">
-              <RunningPillBadge text="JOIN OUR TEAM" className="mb-6" />
-              <h2 className="text-4xl font-extrabold tracking-tight text-[#29247c] sm:text-5xl lg:text-6xl">
-                Make your next <br className="hidden sm:inline" />
-                career move
+          <div className="mb-14 lg:mb-20 mx-auto max-w-5xl text-center">
+            <FadeIn direction="up" className="flex flex-col items-center">
+              <div className="mb-4 flex justify-center">
+                <TypingPillBadge text="JOIN OUR TEAM" />
+              </div>
+              <h2 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl text-center">
+                Make your next career move
               </h2>
             </FadeIn>
           </div>

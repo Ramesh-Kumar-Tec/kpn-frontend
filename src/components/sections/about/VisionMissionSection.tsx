@@ -10,11 +10,11 @@ export default function VisionMissionSection() {
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
 
         {/* Section Header */}
-        <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
+        <FadeIn direction="up" className="mx-auto max-w-5xl text-center">
           <RunningPillBadge text="VISION & MISSION" />
 
-          <h2 className="mt-6 text-4xl font-black leading-[1.05] tracking-[-0.03em] text-[#342987] sm:text-5xl lg:text-[54px]">
-            Driven by Vision. <br className="hidden sm:inline" />
+          <h2 className="mt-6 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl">
+            Driven by Vision.{' '}
             <span className="text-[#f12131]">Committed to Mission.</span>
           </h2>
 

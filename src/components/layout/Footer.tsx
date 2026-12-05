@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 import FadeIn from '../animation/FadeIn';
 import StaggerContainer from '../animation/StaggerContainer';
@@ -177,9 +178,12 @@ export default function Footer() {
               aria-label="Scroll to top of page"
               className="flex items-center justify-center transition-transform duration-300 hover:scale-105 bg-white rounded-xl p-3 cursor-pointer shadow-md"
             >
-              <img
+              <Image
                 src="/images/newlogoo.jpeg"
                 alt="KPN Promoters"
+                width={200}
+                height={131}
+                style={{ width: 'auto' }}
                 className="h-[50px] sm:h-[60px] lg:h-[70px] w-auto object-contain"
               />
             </button>

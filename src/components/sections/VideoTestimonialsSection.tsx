@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, X, Star, CheckCircle, MapPin, Clock } from 'lucide-react';
 import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
 import { getVideos } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 
 export interface VideoTestimonial {
   id: string;
@@ -235,10 +237,13 @@ export default function VideoTestimonialsSection() {
               >
                 {/* 16:9 Thumbnail Container with Play Overlay */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-slate-900">
-                  <img
-                    src={item.thumbnail}
+                  <Image
+                    src={item.thumbnail || '/images/projects/project_1.jpg'}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108 opacity-90"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized={isUnoptimizedSrc(item.thumbnail)}
+                    className="object-cover transition-transform duration-700 group-hover:scale-108 opacity-90"
                   />
 
                   {/* Dark subtle gradient */}

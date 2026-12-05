@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { blogData, BlogPostItem } from '@/data/siteData';
 import { getBlogs } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import RunningPillBadge from '../ui/RunningPillBadge';
 import FadeIn from '../animation/FadeIn';
 import StaggerContainer from '../animation/StaggerContainer';
@@ -34,15 +36,17 @@ export default function BlogSection() {
         {/* Header */}
         <FadeIn direction="up" className="flex flex-col sm:flex-row sm:items-end justify-between mb-16 gap-6">
           <div className="space-y-4">
-            <RunningPillBadge text="POSTS • ARTICLES" />
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#29247c] tracking-tight leading-tight">
+            <div className="flex justify-center sm:justify-start">
+              <RunningPillBadge text="POSTS • ARTICLES" />
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-5xl font-extrabold text-[#29247c] tracking-tight leading-[1.12]">
               Discover inspiration and trends
             </h2>
           </div>
 
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-4 rounded-full border border-slate-200 bg-white py-2 pl-6 pr-2 text-sm font-bold text-[#29247c] shadow-sm transition-all duration-300 hover:border-slate-300 hover:shadow hover:scale-[1.02] active:scale-98"
+            className="w-fit self-center sm:self-auto inline-flex items-center gap-4 rounded-full border border-slate-200 bg-white py-2 pl-6 pr-2 text-sm font-bold text-[#29247c] shadow-sm transition-all duration-300 hover:border-slate-300 hover:shadow hover:scale-[1.02] active:scale-98"
           >
             <span>View All Posts</span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f12131] text-white transition-transform duration-300 group-hover:scale-110">
@@ -64,10 +68,13 @@ export default function BlogSection() {
               <Link href={`/blogs/${post.slug}`}>
                 {/* Image */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[32px] shadow-lg">
-                  <img
-                    src={post.image}
+                  <Image
+                    src={post.image || '/images/blog/blog_1.jpg'}
                     alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized={isUnoptimizedSrc(post.image)}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
 

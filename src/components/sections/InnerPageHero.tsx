@@ -78,15 +78,16 @@ export default function InnerPageHero({
 
   return (
     <section
-      className={`relative overflow-hidden bg-slate-900 ${
+      className={`relative bg-white ${
         bannerMode
           ? 'min-h-[340px] sm:min-h-[420px] lg:min-h-[480px] xl:min-h-[520px] max-h-[620px] flex flex-col justify-between'
           : 'min-h-[580px]'
       }`}
     >
-      {/* Serve the static hero directly from the CDN. */}
-      {image && (
-        <div className="absolute inset-0">
+      {/* Image & Overlay clipped cleanly inside their own overflow-hidden wrapper */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Serve the static hero directly from the CDN. */}
+        {image && (
           <Image
             src={image}
             alt={title || 'Page Header'}
@@ -97,15 +98,15 @@ export default function InnerPageHero({
             sizes="100vw"
             className="object-cover object-center"
           />
-        </div>
-      )}
+        )}
 
-      {/* Overlay: subtle gradient in bannerMode to let artwork shine, dark tint in standard mode */}
-      {bannerMode ? (
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/25 pointer-events-none" />
-      ) : (
-        <div className="absolute inset-0 bg-slate-950/50 backdrop-brightness-95" />
-      )}
+        {/* Overlay: subtle gradient in bannerMode to let artwork shine, dark tint in standard mode */}
+        {bannerMode ? (
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/25 pointer-events-none" />
+        ) : (
+          <div className="absolute inset-0 bg-slate-950/55" />
+        )}
+      </div>
 
       {/* Content */}
       {bannerMode ? (
@@ -192,8 +193,8 @@ export default function InnerPageHero({
         </div>
       )}
 
-      {/* Rounded bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-6 sm:h-8 rounded-t-[32px] sm:rounded-t-[40px] bg-white z-10" />
+      {/* Rounded bottom (overlaps 2px below section to prevent any sub-pixel seam) */}
+      <div className="absolute -bottom-[2px] left-0 right-0 h-7 sm:h-9 rounded-t-[32px] sm:rounded-t-[40px] bg-white z-20" />
     </section>
   );
 }

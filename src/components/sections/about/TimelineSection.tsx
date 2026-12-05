@@ -2,9 +2,9 @@
 
 import { useRef, useState, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { timelineData } from '@/data/aboutData';
-import RunningPillBadge from '@/components/ui/RunningPillBadge';
 
 const emptySubscribe = () => () => {};
 
@@ -46,6 +46,20 @@ export default function TimelineSection() {
     offset: ['start start', 'end end'],
   });
 
+  // Scroll-driven letter-by-letter reveal for "OUR STORY" as user scrolls into this section
+  const { scrollYProgress: storyScrollProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 0.9', 'start 0.2'],
+  });
+
+  const STORY_TEXT = 'OUR STORY';
+  const [revealedChars, setRevealedChars] = useState(0);
+
+  useMotionValueEvent(storyScrollProgress, 'change', (latest) => {
+    const clamped = Math.max(0, Math.min(1, latest));
+    setRevealedChars(Math.round(clamped * STORY_TEXT.length));
+  });
+
   const x = useTransform(scrollYProgress, [0, 1], [0, -scrollDistance]);
 
   return (
@@ -72,12 +86,24 @@ export default function TimelineSection() {
           </div> */}
 
           {/* HEADER */}
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
-            <div className="mb-2">
-              <RunningPillBadge text="OUR STORY" />
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10 xl:px-12 text-center flex flex-col items-center">
+            <div className="mb-3 flex items-center justify-center gap-3.5 sm:gap-4">
+              <span className="h-[2.5px] w-8 sm:w-12 rounded-full bg-[#f12131]" />
+              <span className="relative text-base sm:text-lg lg:text-xl font-black uppercase tracking-[0.22em] text-[#f12131] whitespace-nowrap">
+                <span className="invisible" aria-hidden="true">
+                  {STORY_TEXT}
+                </span>
+                <span className="absolute inset-0 flex items-center justify-center">
+                  {STORY_TEXT.slice(0, revealedChars)}
+                  {revealedChars > 0 && revealedChars < STORY_TEXT.length && (
+                    <span className="ml-0.5 inline-block h-5 w-[2.5px] bg-[#29247c] animate-pulse" />
+                  )}
+                </span>
+              </span>
+              <span className="h-[2.5px] w-8 sm:w-12 rounded-full bg-[#f12131]" />
             </div>
 
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#251c68] sm:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl leading-[1.12]">
               20+ years of a remarkable journey
             </h2>
           </div>
@@ -136,10 +162,13 @@ export default function TimelineSection() {
                   </div>
 
                   {/* 3D BUILDING IMAGE */}
-                  <div className="flex h-[130px] sm:h-[150px] w-full items-center justify-center">
-                    <img
+                  <div className="relative flex h-[130px] sm:h-[150px] w-full items-center justify-center">
+                    <Image
                       src={item.image}
                       alt={`KPN ${item.year}`}
+                      width={220}
+                      height={140}
+                      style={{ width: 'auto' }}
                       className="
                         max-h-[120px]
                         sm:max-h-[140px]

@@ -3,9 +3,11 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { BlogPostItem } from '@/data/siteData';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import FadeIn from '@/components/animation/FadeIn';
 import ImageReveal from '@/components/animation/ImageReveal';
@@ -151,11 +153,15 @@ export default function BlogDetailClient({
 
           {/* Featured Cover Banner Image */}
           <FadeIn direction="up" delay={0.15}>
-            <ImageReveal className="mx-auto my-12 max-w-5xl overflow-hidden rounded-[32px] border border-slate-100 shadow-xl">
-              <img
+            <ImageReveal className="relative mx-auto my-12 max-w-5xl h-[450px] sm:h-[550px] overflow-hidden rounded-[32px] border border-slate-100 shadow-xl">
+              <Image
                 src={post.image || '/images/blog/blog_1.jpg'}
                 alt={post.title}
-                className="h-[450px] w-full object-cover sm:h-[550px] transition-transform duration-700 hover:scale-105"
+                fill
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                priority
+                unoptimized={isUnoptimizedSrc(post.image)}
+                className="object-cover transition-transform duration-700 hover:scale-105"
               />
             </ImageReveal>
           </FadeIn>
@@ -169,25 +175,31 @@ export default function BlogDetailClient({
             {/* 2-Column Side-by-Side Image Gallery */}
             {((post.galleryImages && post.galleryImages.length > 0) || true) && (
               <div className="my-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="overflow-hidden rounded-[28px] border border-slate-100 shadow-md">
-                  <img
+                <div className="relative h-[320px] overflow-hidden rounded-[28px] border border-slate-100 shadow-md">
+                  <Image
                     src={
                       post.galleryImages?.[0] ||
                       '/images/projects/project_1.jpg'
                     }
                     alt="Article Gallery 1"
-                    className="h-[320px] w-full object-cover transition-transform duration-500 hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    unoptimized={isUnoptimizedSrc(post.galleryImages?.[0])}
+                    className="object-cover transition-transform duration-500 hover:scale-105"
                   />
                 </div>
 
-                <div className="overflow-hidden rounded-[28px] border border-slate-100 shadow-md">
-                  <img
+                <div className="relative h-[320px] overflow-hidden rounded-[28px] border border-slate-100 shadow-md">
+                  <Image
                     src={
                       post.galleryImages?.[1] ||
                       '/images/projects/project_2.jpg'
                     }
                     alt="Article Gallery 2"
-                    className="h-[320px] w-full object-cover transition-transform duration-500 hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    unoptimized={isUnoptimizedSrc(post.galleryImages?.[1])}
+                    className="object-cover transition-transform duration-500 hover:scale-105"
                   />
                 </div>
               </div>

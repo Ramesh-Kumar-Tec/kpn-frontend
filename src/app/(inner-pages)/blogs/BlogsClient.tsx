@@ -3,10 +3,12 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { BlogPostItem } from '@/data/siteData';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import FadeIn from '@/components/animation/FadeIn';
 
 interface BlogsClientProps {
@@ -105,11 +107,13 @@ export default function BlogsClient({ initialPosts }: BlogsClientProps) {
                   >
                     {/* Blog Image */}
                     <div className="overflow-hidden rounded-[32px] shadow-sm bg-slate-100 aspect-[16/10] relative">
-                      <img
+                      <Image
                         src={post.image || '/images/blog/blog_1.jpg'}
                         alt={post.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        unoptimized={isUnoptimizedSrc(post.image)}
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
 

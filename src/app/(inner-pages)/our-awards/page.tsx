@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Trophy, Calendar, Award, ZoomIn, X } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import { awardsData, AwardItem } from '@/data/siteData';
 import { getAwards } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
 import StaggerContainer from '@/components/animation/StaggerContainer';
@@ -51,7 +53,7 @@ export default function OurAwardsPage() {
           {/* =====================================================
               SECTION INTRO
           ====================================================== */}
-          <FadeIn direction="up" className="mx-auto max-w-[850px] text-center">
+          <FadeIn direction="up" className="mx-auto max-w-5xl text-center">
 
             {/* Small label */}
             <RunningPillBadge text="HONORS & RECOGNITION" />
@@ -59,19 +61,18 @@ export default function OurAwardsPage() {
             {/* Main heading */}
             <h1
               className="
-                mt-8
-                text-4xl
+                mt-6
+                text-3xl
                 font-extrabold
-                leading-[1.05]
-                tracking-[-0.04em]
+                leading-[1.12]
+                tracking-tight
                 text-[#29247c]
-                sm:text-5xl
-                lg:text-[68px]
+                sm:text-4xl
+                lg:text-[44px]
+                xl:text-5xl
               "
             >
-              Celebrating Our
-              <br />
-              Milestones of Excellence
+              Celebrating Our Milestones of Excellence
             </h1>
 
             {/* Description */}
@@ -188,11 +189,12 @@ export default function OurAwardsPage() {
                         "
                         title="Click to view full image"
                       >
-                        <img
-                          src={award.image}
+                        <Image
+                          src={award.image || '/images/awards/Trusted-Developer-2025.png'}
                           alt={award.title}
-                          loading="lazy"
-                          decoding="async"
+                          width={200}
+                          height={200}
+                          unoptimized={isUnoptimizedSrc(award.image)}
                           className="
                             max-h-[200px]
                             max-w-[200px]
@@ -201,9 +203,6 @@ export default function OurAwardsPage() {
                             transition-transform
                             duration-300
                           "
-                          onError={(e: any) => {
-                            e.target.src = '/images/awards/Trusted-Developer-2025.png';
-                          }}
                         />
 
                         {/* Subtle zoom indicator on hover */}
@@ -271,9 +270,12 @@ export default function OurAwardsPage() {
             </button>
 
             <div className="flex flex-col items-center">
-              <img
+              <Image
                 src={selectedImage.src}
                 alt={selectedImage.title}
+                width={600}
+                height={600}
+                unoptimized={isUnoptimizedSrc(selectedImage.src)}
                 className="max-h-[65vh] w-auto object-contain drop-shadow-xl"
               />
               <h3 className="mt-4 text-center text-lg font-bold text-[#29247c]">

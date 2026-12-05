@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Maximize2, Layers } from 'lucide-react';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 
 interface MeetingCarouselProps {
   images: string[];
@@ -71,10 +73,13 @@ export default function MeetingCarousel({
                   : 'opacity-0 scale-105 pointer-events-none z-0'
               }`}
             >
-              <img
+              <Image
                 src={img}
                 alt={`${title} - Photo ${idx + 1}`}
-                className="h-full w-full object-cover cursor-pointer"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                unoptimized={isUnoptimizedSrc(img)}
+                className="object-cover cursor-pointer"
                 onClick={() => onImageClick?.(img, idx)}
               />
             </div>

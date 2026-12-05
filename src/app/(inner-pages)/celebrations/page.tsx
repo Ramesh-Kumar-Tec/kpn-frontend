@@ -9,6 +9,7 @@ import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
 import MeetingMultiPhotoCarousel from '@/components/ui/MeetingMultiPhotoCarousel';
 import { getCelebrations, CelebrationItem, fallbackCelebrations } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import {
   Sparkles,
   Calendar,
@@ -120,12 +121,11 @@ export default function CelebrationsPage() {
       <section className="relative bg-gradient-to-b from-white via-slate-50/50 to-white px-6 py-20 sm:px-8 lg:px-12 lg:py-28">
         <div className="mx-auto max-w-[1450px]">
           {/* Section Intro */}
-          <FadeIn direction="up" className="mx-auto max-w-[900px] text-center">
+          <FadeIn direction="up" className="mx-auto max-w-5xl text-center">
             <RunningPillBadge text="MOMENTS, MEETINGS & MILESTONES" />
 
-            <h1 className="mt-8 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] text-[#29247c] sm:text-5xl lg:text-6xl">
-              Celebrating Memories,
-              <br />
+            <h1 className="mt-6 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl">
+              Celebrating Memories,{' '}
               <span className="text-[#f12131]">Together as One Family</span>
             </h1>
 
@@ -201,11 +201,13 @@ export default function CelebrationsPage() {
                   >
                     {/* Image Container */}
                     <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[20px] bg-slate-100">
-                      <img
-                        src={item.image}
+                      <Image
+                        src={item.image || '/images/celebrations/year_end_meeting_2023.jpeg'}
                         alt={item.title}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        loading="lazy"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        unoptimized={isUnoptimizedSrc(item.image)}
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
 
                       {/* Top floating badges */}
@@ -301,11 +303,14 @@ export default function CelebrationsPage() {
               </button>
 
               {/* High Res Image with Gallery Controls */}
-              <div className="relative max-h-[70vh] min-h-[300px] w-full overflow-hidden bg-black flex items-center justify-center">
-                <img
-                  src={currentPhoto}
+              <div className="relative h-[60vh] sm:h-[70vh] w-full overflow-hidden bg-black flex items-center justify-center">
+                <Image
+                  src={currentPhoto || '/images/celebrations/year_end_meeting_2023.jpeg'}
                   alt={`${item.title} - ${activeIdx + 1}`}
-                  className="max-h-[70vh] w-auto max-w-full object-contain transition-all duration-300"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  unoptimized={isUnoptimizedSrc(currentPhoto)}
+                  className="object-contain transition-all duration-300"
                 />
 
                 {/* Lightbox Prev / Next for Multi-Photo */}
@@ -393,7 +398,7 @@ export default function CelebrationsPage() {
                             : 'border-white/20 opacity-60 hover:opacity-100'
                         }`}
                       >
-                        <img src={thumb} alt="thumbnail" className="h-full w-full object-cover" />
+                        <Image src={thumb} alt="thumbnail" fill sizes="64px" unoptimized={isUnoptimizedSrc(thumb)} className="object-cover" />
                       </button>
                     ))}
                   </div>

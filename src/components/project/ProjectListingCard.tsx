@@ -2,9 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { MapPin, Scale, Building2, BedDouble, Ruler, Navigation, ArrowRight } from 'lucide-react';
 import { ProjectItem } from '@/data/siteData';
 import { useWishlistCompare } from '@/context/WishlistCompareContext';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 
 interface ProjectListingCardProps {
   project: ProjectItem;
@@ -97,13 +99,14 @@ export default function ProjectListingCard({ project, onBookSiteVisit }: Project
           TOP MEDIA SECTION (16:10 Unobstructed Elevation Image)
       ========================================================= */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-        <Link href={`/projects/${project.slug}`} className="block h-full w-full">
-          <img
-            src={project.image}
+        <Link href={`/projects/${project.slug}`} className="relative block h-full w-full">
+          <Image
+            src={project.image || '/images/projects/project_1.jpg'}
             alt={project.name}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            unoptimized={isUnoptimizedSrc(project.image)}
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </Link>
 

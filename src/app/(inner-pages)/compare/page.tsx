@@ -2,10 +2,12 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { projectsData, ProjectItem } from '@/data/siteData';
 import { getProjects } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import { useWishlistCompare } from '@/context/WishlistCompareContext';
 import {
   Scale,
@@ -197,10 +199,13 @@ export default function ComparePage() {
                           </button>
 
                           <div className="relative h-48 w-full overflow-hidden rounded-2xl mb-4 shadow-md bg-slate-100">
-                            <img
+                            <Image
                               src={project.image || '/images/projects/project_1.jpg'}
                               alt={project.name}
-                              className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              fill
+                              sizes="(max-width: 768px) 100vw, 33vw"
+                              unoptimized={isUnoptimizedSrc(project.image)}
+                              className="object-cover group-hover:scale-105 transition-transform duration-500"
                             />
                             <div className="absolute top-3 left-3 flex flex-col gap-1">
                               <span className="rounded-full bg-[#f12131] px-3 py-1 text-[11px] font-extrabold text-white shadow-md">

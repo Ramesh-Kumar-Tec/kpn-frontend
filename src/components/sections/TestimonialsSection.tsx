@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import { Star, Play, Pause, Volume2, VolumeX, CheckCircle } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Star, Play, Pause, Volume2, VolumeX, CheckCircle, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import {
   videoTestimonialsData,
@@ -151,6 +151,24 @@ const googleReviewsData: GoogleReview[] = [
 export default function TestimonialsSection() {
   const [videoItems, setVideoItems] = useState<VideoTestimonial[]>(videoTestimonialsData);
   const [reviewsList, setReviewsList] = useState<GoogleReview[]>(googleReviewsData);
+  const [selectedReview, setSelectedReview] = useState<GoogleReview | null>(null);
+  const [isRow1Paused, setIsRow1Paused] = useState(false);
+  const [isRow2Paused, setIsRow2Paused] = useState(false);
+
+  // Lock scroll & support Escape key when review modal is open
+  useEffect(() => {
+    if (!selectedReview) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedReview(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedReview]);
 
   useEffect(() => {
     let isMounted = true;
@@ -294,23 +312,25 @@ export default function TestimonialsSection() {
         {/* =====================================================
             SECTION HEADER
         ===================================================== */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-5xl mx-auto mb-12 sm:mb-16">
           <div className="mb-3 flex justify-center">
             <RunningPillBadge text="VERIFIED CUSTOMER REVIEWS • GOOGLE RATING 4.9 ★" />
           </div>
-          <h2 className="text-3xl font-extrabold text-[#29247c] sm:text-4xl lg:text-5xl tracking-tight">
+          <h2 className="text-3xl font-extrabold text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl leading-[1.12] tracking-tight">
             What Our Clients Say
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-500 font-medium max-w-xl mx-auto">
             Honest feedback from verified homebuyers and plot owners across Chennai who chose KPN Promoters.
           </p>
         </div>
+      </div>
 
-        {/* =====================================================
-            TWO-COLUMN LAYOUT:
-            LEFT: Google Reviews Scrolling Text Cards (No customer photos)
-            RIGHT: 1 Featured Video Testimonial Card
-        ===================================================== */}
+      {/* =====================================================
+          TWO-COLUMN LAYOUT:
+          LEFT: Google Reviews Scrolling Text Cards (No customer photos)
+          RIGHT: 1 Featured Video Testimonial Card
+      ===================================================== */}
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           {/* =====================================================
@@ -347,15 +367,31 @@ export default function TestimonialsSection() {
             </div>
 
             {/* Row 1: Scrolling Google Reviews (Left to Right) */}
-            <div className="relative w-full overflow-hidden">
+            <div
+              className="relative w-full overflow-hidden"
+              onMouseEnter={() => setIsRow1Paused(true)}
+              onMouseLeave={() => setIsRow1Paused(false)}
+            >
               <div
                 className="flex w-max gap-4 animate-marquee hover:[animation-play-state:paused]"
-                style={{ animationDuration: '38s' }}
+                style={{
+                  animationDuration: '38s',
+                  animationPlayState: isRow1Paused || selectedReview ? 'paused' : 'running',
+                }}
               >
                 {row1.map((rev, idx) => (
                   <div
                     key={`r1-${rev.id}-${idx}`}
-                    className="w-[320px] sm:w-[350px] shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md transition-all hover:border-slate-300 flex flex-col justify-between"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelectedReview(rev)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedReview(rev);
+                      }
+                    }}
+                    className="group w-[320px] sm:w-[350px] shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md transition-all hover:border-[#29247c]/30 flex flex-col justify-between cursor-pointer text-left"
                   >
                     <div>
                       {/* Top Header: Initial Avatar + Name + Google G Logo */}
@@ -367,7 +403,7 @@ export default function TestimonialsSection() {
                             {rev.initial}
                           </div>
                           <div>
-                            <h4 className="text-sm font-bold text-slate-900 leading-tight">
+                            <h4 className="text-sm font-bold text-slate-900 leading-tight group-hover:text-[#29247c] transition-colors">
                               {rev.name}
                             </h4>
                             <p className="text-[11px] text-slate-400 font-medium">
@@ -397,21 +433,44 @@ export default function TestimonialsSection() {
                         &ldquo;{rev.content}&rdquo;
                       </p>
                     </div>
+
+                    <div className="mt-3 pt-2 border-t border-slate-100 flex justify-end">
+                      <span className="text-[11px] font-bold text-[#29247c] group-hover:text-[#f12131] transition-colors">
+                        Read full review →
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Row 2: Scrolling Google Reviews (Right to Left / Reverse) */}
-            <div className="relative w-full overflow-hidden">
+            <div
+              className="relative w-full overflow-hidden"
+              onMouseEnter={() => setIsRow2Paused(true)}
+              onMouseLeave={() => setIsRow2Paused(false)}
+            >
               <div
                 className="flex w-max gap-4 animate-marquee hover:[animation-play-state:paused]"
-                style={{ animationDuration: '42s', animationDirection: 'reverse' }}
+                style={{
+                  animationDuration: '42s',
+                  animationDirection: 'reverse',
+                  animationPlayState: isRow2Paused || selectedReview ? 'paused' : 'running',
+                }}
               >
                 {row2.map((rev, idx) => (
                   <div
                     key={`r2-${rev.id}-${idx}`}
-                    className="w-[320px] sm:w-[350px] shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md transition-all hover:border-slate-300 flex flex-col justify-between"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelectedReview(rev)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedReview(rev);
+                      }
+                    }}
+                    className="group w-[320px] sm:w-[350px] shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:shadow-md transition-all hover:border-[#29247c]/30 flex flex-col justify-between cursor-pointer text-left"
                   >
                     <div>
                       {/* Top Header: Initial Avatar + Name + Google G Logo */}
@@ -423,7 +482,7 @@ export default function TestimonialsSection() {
                             {rev.initial}
                           </div>
                           <div>
-                            <h4 className="text-sm font-bold text-slate-900 leading-tight">
+                            <h4 className="text-sm font-bold text-slate-900 leading-tight group-hover:text-[#29247c] transition-colors">
                               {rev.name}
                             </h4>
                             <p className="text-[11px] text-slate-400 font-medium">
@@ -452,6 +511,12 @@ export default function TestimonialsSection() {
                       <p className="text-xs sm:text-[13px] text-slate-600 font-normal leading-relaxed line-clamp-4">
                         &ldquo;{rev.content}&rdquo;
                       </p>
+                    </div>
+
+                    <div className="mt-3 pt-2 border-t border-slate-100 flex justify-end">
+                      <span className="text-[11px] font-bold text-[#29247c] group-hover:text-[#f12131] transition-colors">
+                        Read full review →
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -521,6 +586,96 @@ export default function TestimonialsSection() {
         </div>
 
       </div>
+
+      {/* =====================================================
+          FULL REVIEW READER MODAL
+      ===================================================== */}
+      <AnimatePresence>
+        {selectedReview && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedReview(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg rounded-[28px] border border-slate-200 bg-white p-6 sm:p-8 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedReview(null)}
+                aria-label="Close review modal"
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              {/* Reviewer Header */}
+              <div className="flex items-center gap-3.5 pr-10">
+                <div
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white font-bold text-base shadow-sm ${selectedReview.avatarBg}`}
+                >
+                  {selectedReview.initial}
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-lg font-extrabold text-[#29247c] leading-tight">
+                      {selectedReview.name}
+                    </h3>
+                    <GoogleIcon className="h-4 w-4 shrink-0" />
+                  </div>
+                  <p className="text-xs font-medium text-slate-500 mt-0.5">
+                    {selectedReview.tag} • {selectedReview.timeAgo}
+                  </p>
+                </div>
+              </div>
+
+              {/* Rating & Project */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-y border-slate-100 py-3">
+                <div className="flex items-center gap-1 text-amber-400">
+                  {[...Array(selectedReview.rating)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                  ))}
+                  <span className="ml-1.5 text-xs font-bold text-slate-700">
+                    {selectedReview.rating}.0
+                  </span>
+                </div>
+                <span className="rounded-full bg-[#29247c]/8 px-3 py-1 text-xs font-bold text-[#29247c]">
+                  {selectedReview.project}
+                </span>
+              </div>
+
+              {/* Full Untruncated Review Content */}
+              <div className="mt-5 max-h-[50vh] overflow-y-auto pr-1 custom-modal-scrollbar">
+                <p className="text-sm sm:text-base leading-relaxed text-slate-700 font-medium whitespace-pre-line">
+                  &ldquo;{selectedReview.content}&rdquo;
+                </p>
+              </div>
+
+              {/* Verified Footer */}
+              <div className="mt-6 flex items-center justify-between pt-3 border-t border-slate-100">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+                  <CheckCircle className="h-4 w-4 text-emerald-600" />
+                  Verified Customer Review
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedReview(null)}
+                  className="rounded-full bg-[#29247c] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#1e1a5a] cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

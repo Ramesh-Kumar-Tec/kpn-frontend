@@ -2,10 +2,12 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MapPin, Ruler, CheckCircle2 } from 'lucide-react';
 import { projectsData, ProjectItem } from '@/data/siteData';
 import { getHomepageCMS, getProjects } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import FadeIn from '../animation/FadeIn';
 import RunningPillBadge from '../ui/RunningPillBadge';
 import {
@@ -338,12 +340,12 @@ export default function ProjectsSection() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 sm:mb-10">
             <div>
               {/* Running Pill Badge */}
-              <div className="mb-2">
+              <div className="mb-2 flex justify-center md:justify-start">
                 <RunningPillBadge text="FEATURED PROJECTS" className="w-[210px]" />
               </div>
 
               {/* Main Heading */}
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] leading-[1.1]">
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl leading-[1.12]">
                 Explore our projects
               </h2>
 
@@ -573,13 +575,15 @@ export default function ProjectsSection() {
                     >
                       {/* Card Media Header */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                        <Link href={`/projects/${project.slug}`} className="block h-full w-full">
-                          <img
-                            src={project.image}
+                        <Link href={`/projects/${project.slug}`} className="relative block h-full w-full">
+                          <Image
+                            src={project.image || '/images/projects/project_1.jpg'}
                             alt={project.name}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            priority={index < 3}
+                            unoptimized={isUnoptimizedSrc(project.image)}
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                           />
                         </Link>
 

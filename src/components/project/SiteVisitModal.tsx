@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, CheckCircle2, Send, MapPin, Building2 } from 'lucide-react';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
@@ -8,6 +9,7 @@ import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
 import { submitEnquiry } from '@/lib/cmsClient';
 import { ProjectItem } from '@/data/siteData';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 
 interface SiteVisitModalProps {
   project: ProjectItem | null;
@@ -132,11 +134,16 @@ export default function SiteVisitModal({ project, isOpen, onClose }: SiteVisitMo
 
           {/* Project Mini-Preview Card */}
           <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-2.5">
-            <img
-              src={project.image}
-              alt={project.name}
-              className="h-14 w-16 rounded-xl object-cover shrink-0"
-            />
+            <div className="relative h-14 w-16 rounded-xl overflow-hidden shrink-0">
+              <Image
+                src={project.image || '/images/projects/project_1.jpg'}
+                alt={project.name}
+                fill
+                sizes="64px"
+                unoptimized={isUnoptimizedSrc(project.image)}
+                className="object-cover"
+              />
+            </div>
             <div className="min-w-0 flex-1">
               <h4 className="text-xs font-bold text-[#29247c] truncate">{project.name}</h4>
               <p className="flex items-center gap-1 text-[11px] text-slate-500 truncate mt-0.5">

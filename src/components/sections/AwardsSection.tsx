@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight, Trophy } from 'lucide-react';
 import { awardsData, AwardItem } from '@/data/siteData';
 import { getAwards } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import FadeIn from '../animation/FadeIn';
 import RunningPillBadge from '../ui/RunningPillBadge';
 
@@ -56,12 +58,12 @@ export default function AwardsSection() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div className="max-w-3xl">
               {/* Running Pill Badge */}
-              <div className="mb-2">
+              <div className="mb-2 flex justify-center md:justify-start">
                 <RunningPillBadge text="AWARDS & HONORS" />
               </div>
 
               {/* Main Heading */}
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[42px] leading-[1.1]">
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl leading-[1.12]">
                 Milestones worth celebrating.
               </h2>
 
@@ -114,11 +116,13 @@ export default function AwardsSection() {
                 {/* Real Trophy / Shield Photograph */}
                 {award.image ? (
                   <div className="relative h-full w-full flex items-center justify-center">
-                    <img
+                    <Image
                       src={award.image}
                       alt={award.title}
-                      loading="lazy"
-                      className="max-h-full max-w-full object-contain drop-shadow-md transition-transform duration-500 ease-out group-hover:scale-108 group-hover:drop-shadow-xl"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      unoptimized={isUnoptimizedSrc(award.image)}
+                      className="object-contain drop-shadow-md transition-transform duration-500 ease-out group-hover:scale-108 group-hover:drop-shadow-xl"
                     />
                   </div>
                 ) : (

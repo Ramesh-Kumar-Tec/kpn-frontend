@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import FadeIn from '../animation/FadeIn';
 import StaggerContainer from '../animation/StaggerContainer';
 import StaggerItem from '../animation/StaggerItem';
@@ -129,9 +130,12 @@ export default function InnerFooter() {
             <StaggerItem className="lg:col-span-4 lg:border-r lg:border-slate-200 lg:pr-12">
 
               <Link href="/" className="inline-block transition-transform duration-300 hover:scale-105">
-                <img
+                <Image
                   src="/images/newlogoo.jpeg"
                   alt="KPN Promoters Pvt Ltd"
+                  width={220}
+                  height={144}
+                  style={{ width: 'auto' }}
                   className="h-[88px] sm:h-[104px] lg:h-[105px] w-auto object-contain"
                 />
               </Link>

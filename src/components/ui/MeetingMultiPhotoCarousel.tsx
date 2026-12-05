@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Maximize2, Calendar, Sparkles, Layers, ArrowRight } from 'lucide-react';
 import { CelebrationItem } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 
 interface MeetingMultiPhotoCarouselProps {
   meeting: CelebrationItem;
@@ -182,11 +184,13 @@ export default function MeetingMultiPhotoCarousel({
             >
               {/* Image */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
-                <img
+                <Image
                   src={imgUrl}
                   alt={`${meeting.title} - Photo ${index + 1}`}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-108"
-                  loading="lazy"
+                  fill
+                  sizes="(max-width: 768px) 260px, 340px"
+                  unoptimized={isUnoptimizedSrc(imgUrl)}
+                  className="object-cover transition-transform duration-500 ease-out group-hover/card:scale-108"
                 />
 
                 {/* Photo Index Badge */}

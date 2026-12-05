@@ -249,6 +249,10 @@ h6 {
   animation: marquee 25s linear infinite;
 }
 
+.animate-marquee:hover {
+  animation-play-state: paused !important;
+}
+
 /* =========================================================
    CUSTOM MODAL SCROLLBAR
 ========================================================= */

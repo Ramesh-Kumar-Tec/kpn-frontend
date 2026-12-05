@@ -18,12 +18,12 @@ export default function LearnMoreSection() {
         ========================== */}
         <FadeIn direction="up" className="mb-12 sm:mb-16">
 
-          <RunningPillBadge text="EXPLORE COMPANY" />
+          <div className="flex justify-center sm:justify-start">
+            <RunningPillBadge text="EXPLORE COMPANY" />
+          </div>
 
-          <h2 className="max-w-[600px] text-[48px] font-bold leading-[0.95] tracking-[-2px] text-[#392b8f] sm:text-[60px] lg:text-[72px]">
-            Learn more
-            <br />
-            about us
+          <h2 className="mt-4 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl">
+            Learn more about us
           </h2>
 
         </FadeIn>

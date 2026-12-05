@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { featuresData } from '@/data/siteData';
 import RunningPillBadge from '../ui/RunningPillBadge';
 import FadeIn from '../animation/FadeIn';
@@ -12,9 +13,9 @@ export default function FeaturesSection() {
     <section className="relative z-10 bg-white py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
         {/* Header */}
-        <FadeIn direction="up" className="mx-auto mb-20 max-w-3xl space-y-4 text-center">
+        <FadeIn direction="up" className="mx-auto mb-16 max-w-5xl space-y-4 text-center">
           <RunningPillBadge text="WHAT MAKES US DIFFERENT" />
-          <h2 className="text-4xl font-extrabold leading-[1.15] text-[#29247c] sm:text-5xl lg:text-6xl tracking-tight">
+          <h2 className="text-3xl font-extrabold leading-[1.12] text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl tracking-tight">
             An exceptional quality that can&apos;t be beaten
           </h2>
         </FadeIn>
@@ -46,12 +47,12 @@ export default function FeaturesSection() {
                 {/* Feature Image */}
                 <div className="relative my-6 flex flex-col items-center justify-center">
                   <div className="relative h-52 sm:h-60 w-full overflow-hidden rounded-xl bg-slate-100 shadow-xs">
-                    <img
+                    <Image
                       src={item.image}
                       alt={item.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
                 </div>
