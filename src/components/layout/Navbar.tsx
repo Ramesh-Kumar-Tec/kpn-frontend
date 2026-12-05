@@ -184,14 +184,12 @@ export default function Navbar({
             alt="KPN Promoters Logo"
             width={200}
             height={131}
-            className="
-              h-[52px]
-              w-auto
-              object-contain
-              sm:h-[62px]
-              lg:h-[74px]
-              p-2.5
-            "
+          className="
+               h-[60px]
+               w-auto
+               object-contain
+               sm:h-[68px]
+               lg:h-[70px]"
             loading="eager"
           />
         </Link>
@@ -250,7 +248,7 @@ export default function Navbar({
                       h-[82px]
                       items-center
                       px-[15px]
-                      text-[15px]
+                      text-[18px]
                       font-bold
                       transition-colors
                       ${
@@ -329,7 +327,7 @@ export default function Navbar({
                                   rounded-md
                                   px-4
                                   py-2.5
-                                  text-[14px]
+                                  text-[17px]
                                   font-semibold
                                   transition-colors
                                   ${
@@ -369,7 +367,7 @@ export default function Navbar({
                   h-[82px]
                   items-center
                   px-[15px]
-                  text-[15px]
+                  text-[18px]
                   font-bold
                   transition-colors
                   ${
@@ -419,7 +417,7 @@ export default function Navbar({
               hidden
               items-center
               gap-2
-              text-sm
+              text-[18px]
               font-bold
               xl:flex
             "
@@ -495,7 +493,7 @@ export default function Navbar({
               rounded-full
               bg-[#f12131]
               px-7
-              text-[14px]
+              text-[16px]
               font-bold
               text-white
               shadow-md
