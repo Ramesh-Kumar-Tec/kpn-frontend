@@ -123,8 +123,8 @@ function getHomepageSixProjects(projects: any[]) {
     if (slug === 'kpn-sri-bhavani-amman-nagar' || name.includes('bhavani')) return 2;
     if (slug === 'kpn-blue-meadows' || name.includes('blue meadows') || (name.includes('meadows') && !name.includes('grand'))) return 3;
     if (slug === 'avp-kanagam-nagar' || name.includes('kanagam nagar') || name.includes('kangam nagar')) return 4;
-    if (slug === 'kpn-lenid' || name.includes('lenid')) return 5;
-    if (slug === 'dgm-monica-residency' || name.includes('monica')) return 6;
+    if (slug === 'kpn-omega-town' || name.includes('omega')) return 5;
+    if (slug === 'kpn-lenid' || name.includes('lenid')) return 6;
     return 100;
   };
 
@@ -141,8 +141,8 @@ function getHomepageSixProjects(projects: any[]) {
     if (!unique.has(r)) {
       const fallback = projectsData.find((p) => {
         if (r === 4) return p.slug === 'avp-kanagam-nagar';
-        if (r === 5) return p.slug === 'kpn-lenid';
-        if (r === 6) return p.slug === 'dgm-monica-residency';
+        if (r === 5) return p.slug === 'kpn-omega-town';
+        if (r === 6) return p.slug === 'kpn-lenid';
         return getRank(p) === r;
       });
       if (fallback) unique.set(r, fallback);
