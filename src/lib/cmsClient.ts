@@ -580,5 +580,80 @@ export async function getVideos(): Promise<VideoItemCMS[]> {
   return [];
 }
 
+export interface CareerItem {
+  id: string;
+  _id?: string;
+  title: string;
+  type: string;
+  location: string;
+  timing: string;
+  summary: string;
+  description: string;
+  responsibilities: string[];
+  requirements: string[];
+  outroText?: string;
+  order?: number;
+  status?: 'Draft' | 'Published';
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export async function getCareers(): Promise<CareerItem[]> {
+  try {
+    const apiBase = getCmsApiBaseUrl();
+    const res = await fetch(`${apiBase}/careers`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && Array.isArray(data.data)) {
+        return data.data;
+      }
+    }
+  } catch (err) {
+    console.warn('[cmsClient] Failed to fetch careers:', err);
+  }
+  return [];
+}
+
+export async function getCareerById(id: string): Promise<CareerItem | null> {
+  try {
+    const apiBase = getCmsApiBaseUrl();
+    const res = await fetch(`${apiBase}/careers/${encodeURIComponent(id)}`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.data) {
+        return data.data;
+      }
+    }
+  } catch (err) {
+    console.warn('[cmsClient] Failed to fetch career by id:', err);
+  }
+  return null;
+}
+
+export async function uploadCareerResume(
+  file: File
+): Promise<{ success: boolean; url?: string; message?: string }> {
+  try {
+    const apiBase = getCmsApiBaseUrl();
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${apiBase}/careers/apply-upload`, {
+      method: 'POST',
+      body: formData,
+    });
+    const data = await res.json();
+    if (res.ok && data.success && data.url) {
+      const fullUrl = data.url.startsWith('/uploads/')
+        ? `${apiBase.replace(/\/api$/, '')}${data.url}`
+        : data.url;
+      return { success: true, url: fullUrl };
+    }
+    return { success: false, message: data.message || 'Resume upload failed.' };
+  } catch (err) {
+    console.warn('[cmsClient] Resume upload error:', err);
+    return { success: false, message: 'Network error while uploading resume.' };
+  }
+}
+
 
 

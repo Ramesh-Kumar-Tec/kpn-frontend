@@ -184,7 +184,7 @@ export default function AdminBlogsPage() {
                     </td>
 
                     <td className="px-4 py-4 text-slate-500 font-semibold">
-                      {new Date(post.publishedDate).toLocaleDateString()}
+                      {new Date(post.publishedDate).toLocaleDateString('en-GB')}
                     </td>
 
                     <td className="px-4 py-4">

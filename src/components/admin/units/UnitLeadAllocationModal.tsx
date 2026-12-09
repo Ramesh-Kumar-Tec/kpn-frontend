@@ -111,7 +111,7 @@ export default function UnitLeadAllocationModal({
                   </p>
                   {allocatingUnit.bookedTo.allocatedAt && (
                     <span className="text-[10px] text-slate-400 block mt-1">
-                      Allocated on: {new Date(allocatingUnit.bookedTo.allocatedAt).toLocaleString()}
+                      Allocated on: {new Date(allocatingUnit.bookedTo.allocatedAt).toLocaleString('en-GB')}
                     </span>
                   )}
                 </div>
@@ -197,7 +197,7 @@ export default function UnitLeadAllocationModal({
                         </div>
 
                         <div className="text-[11px] text-slate-400">
-                          Enquiry Date: {new Date(enq.createdAt).toLocaleDateString()} • Source: {enq.source || 'Website'}
+                          Enquiry Date: {new Date(enq.createdAt).toLocaleDateString('en-GB')} • Source: {enq.source || 'Website'}
                         </div>
 
                         {enq.message && (

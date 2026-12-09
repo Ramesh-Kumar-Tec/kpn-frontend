@@ -32,6 +32,16 @@ function getEnquiryFormCategory(e: any): FormCategoryMeta {
   const project = (e.projectName || '').toLowerCase();
   const message = (e.message || '').toLowerCase();
 
+  // Career Application
+  if (source.includes('career')) {
+    return {
+      key: 'Careers',
+      label: 'Career Application',
+      badgeColor: 'bg-sky-50 text-sky-700 border-sky-200/90',
+      icon: '💼',
+    };
+  }
+
   // 0. New Project Launch Announcement / Floating Ad
   if (
     source.includes('launch') ||
@@ -206,7 +216,10 @@ export default function AdminEnquiriesPage() {
     try {
       const res = await api.get('/enquiries');
       if (res.success) {
-        setEnquiries(res.data || []);
+        const salesEnquiries = (res.data || []).filter(
+          (e: any) => !(e.source || '').toLowerCase().includes('career')
+        );
+        setEnquiries(salesEnquiries);
       }
     } catch (err) {
       console.warn('Failed to load enquiries:', err);
@@ -677,7 +690,7 @@ export default function AdminEnquiriesPage() {
                             {enquiry.name}
                           </span>
                           <span className="text-[10px] text-slate-400">
-                            {new Date(enquiry.createdAt).toLocaleDateString()}
+                            {new Date(enquiry.createdAt).toLocaleDateString('en-GB')}
                           </span>
                         </td>
 
@@ -825,7 +838,7 @@ export default function AdminEnquiriesPage() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
-                      Lead captured on {new Date(selectedEnquiry.createdAt).toLocaleString()}
+                      Lead captured on {new Date(selectedEnquiry.createdAt).toLocaleString('en-GB')}
                     </p>
                   </div>
 
@@ -963,7 +976,7 @@ export default function AdminEnquiriesPage() {
                             </span>
                           </div>
                           <span className="text-[10px] text-slate-400 block mt-0.5">
-                            📞 {comp.phone} • {new Date(comp.createdAt).toLocaleDateString()}
+                            📞 {comp.phone} • {new Date(comp.createdAt).toLocaleDateString('en-GB')}
                           </span>
                         </div>
 
@@ -1074,7 +1087,7 @@ export default function AdminEnquiriesPage() {
                     <div key={idx} className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs">
                       <p className="font-semibold text-slate-800">{note.text}</p>
                       <span className="text-[10px] text-slate-400 mt-1 block">
-                        By {note.author} • {new Date(note.createdAt).toLocaleDateString()}
+                        By {note.author} • {new Date(note.createdAt).toLocaleDateString('en-GB')}
                       </span>
                     </div>
                   ))

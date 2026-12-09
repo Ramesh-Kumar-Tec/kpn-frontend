@@ -1,6 +1,21 @@
-/* Static image assets are safe to cache at the edge. */
+/* Static media and font assets cached for 30 days in browser and 1 year at edge */
 /images/*
-  Cache-Control: public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
+
+/banner_images/*
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
+
+/brouchure/*
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
+
+/testimonis/*
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
+
+/entry/*
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
 
 /team/*
-  Cache-Control: public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400
+  Cache-Control: public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=86400
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

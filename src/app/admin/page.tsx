@@ -241,7 +241,7 @@ export default function AdminDashboardPage() {
 
                     <div className="flex items-center gap-2 text-xs text-slate-400">
                       <Clock className="h-3.5 w-3.5" />
-                      <span>{new Date(enquiry.createdAt).toLocaleDateString()}</span>
+                      <span>{new Date(enquiry.createdAt).toLocaleDateString('en-GB')}</span>
                     </div>
                   </div>
                 ))}
