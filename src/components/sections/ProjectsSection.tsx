@@ -120,11 +120,11 @@ function getHomepageSixProjects(projects: any[]) {
     const slug = (p.slug || '').toLowerCase();
     const name = (p.name || '').toLowerCase();
     if (slug === 'kpn-marvel-township' || (name.includes('marvel') && !name.includes('blue'))) return 1;
-    if (slug === 'kpn-blue-meadows' || name.includes('blue meadows') || (name.includes('meadows') && !name.includes('grand'))) return 2;
-    if (slug === 'avp-kanagam-nagar' || name.includes('kanagam nagar') || name.includes('kangam nagar')) return 3;
-    if (slug === 'kpn-sri-bhavani-amman-nagar' || name.includes('bhavani')) return 4;
-    if (slug === 'sri-ranga-nagar' || name.includes('ranga nagar')) return 5;
-    if (slug === 'avp-kanagam-avenue' || name.includes('kanagam avenue') || name.includes('kangam avenue')) return 6;
+    if (slug === 'kpn-sri-bhavani-amman-nagar' || name.includes('bhavani')) return 2;
+    if (slug === 'kpn-blue-meadows' || name.includes('blue meadows') || (name.includes('meadows') && !name.includes('grand'))) return 3;
+    if (slug === 'avp-kanagam-nagar' || name.includes('kanagam nagar') || name.includes('kangam nagar')) return 4;
+    if (slug === 'kpn-lenid' || name.includes('lenid')) return 5;
+    if (slug === 'dgm-monica-residency' || name.includes('monica')) return 6;
     return 100;
   };
 
@@ -140,9 +140,9 @@ function getHomepageSixProjects(projects: any[]) {
   for (let r = 1; r <= 6; r++) {
     if (!unique.has(r)) {
       const fallback = projectsData.find((p) => {
-        if (r === 3) return p.slug === 'avp-kanagam-nagar';
-        if (r === 5) return p.slug === 'sri-ranga-nagar';
-        if (r === 6) return p.slug === 'avp-kanagam-avenue';
+        if (r === 4) return p.slug === 'avp-kanagam-nagar';
+        if (r === 5) return p.slug === 'kpn-lenid';
+        if (r === 6) return p.slug === 'dgm-monica-residency';
         return getRank(p) === r;
       });
       if (fallback) unique.set(r, fallback);
