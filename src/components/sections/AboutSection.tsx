@@ -53,7 +53,7 @@ export default function AboutSection() {
                 {/* Stat 2 */}
                 <div className="flex flex-col border-x border-slate-100 px-3 sm:px-6">
                   <div className="text-3xl font-black tracking-tight text-[#221e68] sm:text-4xl lg:text-5xl">
-                    <Counter value={120} suffix="+" />
+                    <Counter value={70} suffix="+" />
                   </div>
                   <span className="mt-1 text-xs font-semibold text-slate-600 sm:text-sm">
                     Completed Projects
